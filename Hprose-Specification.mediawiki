@@ -23,7 +23,7 @@ Hprose serialization has 7 value types:
 # Long (unlimited long integer)
 # Double (float, double or decimal)
 # Boolean
-# UTF8 Char (16-bit unicode char, UTF8 format, 1-3 bytes)
+# UTF8 char (16-bit unicode char, UTF8 format, 1-3 bytes)
 # Null
 # Empty (empty string, empty binary data)
 
@@ -41,17 +41,19 @@ and 3 recursive reference types:
 # Map
 # Object
 
-Each type is represented by one or more tags, or as a start. Each tag is one byte.
+Each type is represented by one or more tags, or as a start. Each tag is a octet.
 
 ==Integer==
 
-If the integer <code>n</code> satisfies 0 &le; n &le; 9, the serialization data is 0x30 + n.
+If the integer <code>n</code> satisfies 0 &le; n &le; 9, the serialization data is represented by the octet 0x30 + n.
 
 The other integer is represented like this:
 
 <pre>
 i<n>;
 </pre>
+
+The tag <code>i</code> represents the begin of the integer, and the tag <code>;</code> represents the end of the integer.
 
 <code><n></code> is the string representation of n.
 
@@ -71,6 +73,8 @@ The long integer <code>n</code> is represented like this:
 <pre>
 l<n>;
 </pre>
+
+The tag <code>l</code> represents the begin of the long integer, and the tag <code>;</code> represents the end of the long integer.
 
 <code><n></code> is the string representation of n.
 
@@ -97,6 +101,8 @@ The other double <code>n</code> is represented like this:
 d<n>;
 </pre>
 
+The tag <code>d</code> represents the begin of the double. and the tag <code>;</code> represents the end of the double.
+
 <code><n></code> is the string representation of n.
 
 For example:
@@ -107,6 +113,7 @@ I+                       # Infinity
 I-                       # -Infinity
 d3.1415926535898;        # double 3.1415926535898
 l-0.1;                   # double -0.1
+l-1.45E23;               # double -1.45E23
 </pre>
 
 ==Boolean==
@@ -118,21 +125,23 @@ t                        # true
 f                        # false
 </pre>
 
-==UTF8 Char==
+==UTF8 char==
 
-Most languages have a unicode char type, such as Java, C#. UTF8 Char is used to store this type data. So it can't stores all the unicode codepoint. if an unicode codepoint need 2 char to store, it will be serialized to a String.
+Most languages have a unicode char type, such as Java, C#. UTF8 char is used to store this type data. So it can't stores all the unicode codepoint. If an unicode codepoint need 2 char to store, it will be serialized to a String.
 
 The char c is represented like this:
 <pre>
 u<c>
 </pre>
 
+The tag <code>u</code> represents the begin of the UTF8 char. There is no end tag, because UTF8 char is self-describe.
+
 <code><c></code> is the utf8 encode char. For example:
 
 <pre>
-uA                       # 'A' is stored as a byte 0x41
-u½                       # '½' is stored as 2 byte 0xC2 0xBD
-u∞                       # '∞' is stored as 3 byte 0xE2 0x88 0x9E
+uA                       # 'A' is stored as 1 octet  0x41
+u½                       # '½' is stored as 2 octets 0xC2 0xBD
+u∞                       # '∞' is stored as 3 octets 0xE2 0x88 0x9E
 </pre>
 
 ==Null==
