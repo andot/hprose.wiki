@@ -23,7 +23,7 @@ Hprose serialization has 7 value types:
 # Long (unlimited long integer)
 # Double (float, double or decimal)
 # Boolean
-# UTF8-Char (16-bit unicode char, UTF8 format, 1-3 bytes)
+# UTF8 Char (16-bit unicode char, UTF8 format, 1-3 bytes)
 # Null
 # Empty (empty string, empty byte[])
 
@@ -45,7 +45,7 @@ Each type is represented by one or more tags, or as a start. Each tag is one byt
 
 ==Integer==
 
-If the integer n satisfies 0 &le; n &le; 9, the serialization data is 0x30 + n.
+If the integer <code>n</code> satisfies 0 &le; n &le; 9, the serialization data is 0x30 + n.
 
 The other integer is represented like this:
 
@@ -66,7 +66,7 @@ i-128;                   # int -128
 
 ==Long==
 
-The long integer n is represented like this:
+The long integer <code>n</code> is represented like this:
 
 <pre>
 l<n>;
@@ -83,25 +83,25 @@ l-987654321234567890;    # long -987654321234567890
 
 ==Double==
 
-If the double n is NaN, the serialization data is:
+If the double <code>n</code> is NaN, the serialization data is:
 
 <pre>
 N
 </pre>
 
-If the double n is Positive Infinity, the serialization data is:
+If the double <code>n</code> is Positive Infinity, the serialization data is:
 
 <pre>
 I+
 </pre>
 
-If the double n is Negative Infinity, the serialization data is:
+If the double <code>n</code> is Negative Infinity, the serialization data is:
 
 <pre>
 I-
 </pre>
 
-The other double n is represented like this:
+The other double <code>n</code> is represented like this:
 
 <pre>
 d<n>;
@@ -128,7 +128,20 @@ f                        # false
 
 ==UTF8 Char==
 
-Todo...
+Most languages have a unicode char type, such as Java, C#. UTF8 Char is used to store this type data. So it can't stores all the unicode codepoint. if an unicode codepoint need 2 char to store, it will be serialized to a String.
+
+The char c is represented like this:
+<pre>
+u<c>
+</pre>
+
+<code><c></code> is the utf8 encode char. For example:
+
+<pre>
+uA                       # 'A' is stored as a byte 0x41;
+u½                       # '½' is stored as 2 byte 0xC2 0xBD;
+u∞                       # '∞' is stored as 3 byte 0xE2 0x88 0x9E.
+</pre>
 
 ==Null==
 
