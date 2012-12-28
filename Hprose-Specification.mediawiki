@@ -27,10 +27,9 @@ Hprose serialization has 7 value types:
 # Null
 # Empty (empty string, empty binary data)
 
-5 simple reference types:
+4 simple reference types:
 
-# Date
-# Time
+# DateTime
 # Bytes
 # String
 # Guid
@@ -160,11 +159,7 @@ Empty represents a empty string or empty binary data. The octet <code>'e'</code>
 e                        # empty
 </pre>
 
-==Date==
-
-Todo...
-
-==Time==
+==DateTime==
 
 Todo...
 
