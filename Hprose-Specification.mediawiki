@@ -25,7 +25,7 @@ Hprose serialization has 7 value types:
 # Boolean
 # UTF8 Char (16-bit unicode char, UTF8 format, 1-3 bytes)
 # Null
-# Empty (empty string, empty byte[])
+# Empty (empty string, empty binary data)
 
 5 simple reference types:
 
@@ -83,23 +83,13 @@ l-987654321234567890;    # long -987654321234567890
 
 ==Double==
 
-If the double <code>n</code> is NaN, the serialization data is:
+The double type has a 3 special value: NaN, Positive Infinity and Negative Infinity.
 
-<pre>
-N
-</pre>
+The NaN is represented by the octet <code>'N'</code>.
 
-If the double <code>n</code> is Positive Infinity, the serialization data is:
+The Positive Infinity is represented by two octets <code>'I+'</code>.
 
-<pre>
-I+
-</pre>
-
-If the double <code>n</code> is Negative Infinity, the serialization data is:
-
-<pre>
-I-
-</pre>
+The Negative Infinity is represented by two octets <code>'I-'</code>.
 
 The other double <code>n</code> is represented like this:
 
@@ -121,6 +111,8 @@ l-0.1;                   # double -0.1
 
 ==Boolean==
 
+The octet <code>'t'</code> represents true, and the octet <code>'f'</code> represents false.
+
 <pre>
 t                        # true
 f                        # false
@@ -138,18 +130,26 @@ u<c>
 <code><c></code> is the utf8 encode char. For example:
 
 <pre>
-uA                       # 'A' is stored as a byte 0x41;
-u½                       # '½' is stored as 2 byte 0xC2 0xBD;
-u∞                       # '∞' is stored as 3 byte 0xE2 0x88 0x9E.
+uA                       # 'A' is stored as a byte 0x41
+u½                       # '½' is stored as 2 byte 0xC2 0xBD
+u∞                       # '∞' is stored as 3 byte 0xE2 0x88 0x9E
 </pre>
 
 ==Null==
 
-Todo...
+Null represents a null pointer. The octet <code>'n'</code> represents the null value.
+
+<pre>
+n                        # null
+</pre>
 
 ==Empty==
 
-Todo...
+Empty represents a empty string or empty binary data. The octet <code>'e'</code> represents the empty value.
+
+<pre>
+e                        # empty
+</pre>
 
 ==Date==
 
