@@ -1,4 +1,4 @@
-==Design Goals
+## Design Goals
 
 The hprose was created as a lightweight, self-describing, semi-text, compact, dynamic-typed, language-neutral, platform-neutral protocol. 
 
@@ -15,7 +15,7 @@ The hprose protocol has the following design goals:
 * It must support 8-bit binary data without escaping or using attachments.
 * It must support encryption, compression, signature, and transaction context envelopes.
 
-==Serialization Format
+## Serialization Format
 
 Hprose Serialization has 7 value types:
 
@@ -43,7 +43,7 @@ and 3 recursive reference types:
 
 Each type is represented by one or more tags, or as a start. Each tag is one byte.
 
-===Integer
+### Integer
 
 If the integer n satisfies 0 <= n <= 9, the serialization data is 0x30 + n.
 
@@ -60,7 +60,7 @@ For example:
     i1234567;                # int 1234567
     i-128;                   # int -128
 
-===Long
+### Long
 
 The long integer n is represented like this:
 
@@ -73,7 +73,7 @@ For example:
     l1234567890987654321;    # long 1234567890987654321
     l-987654321234567890;    # long -987654321234567890
 
-===Double
+### Double
 
 If the double n is NaN, the serialization data is:
 
@@ -101,79 +101,79 @@ For example:
     d3.1415926535898;        # double 3.1415926535898
     l-0.1;                   # double -0.1
 
-===Boolean
+### Boolean
 
     t                        # true
     f                        # false
 
-===UTF8 Char
+### UTF8 Char
 
 Todo...
 
-===Null
+### Null
 
 Todo...
 
-===Empty
+### Empty
 
 Todo...
 
-===Date
+### Date
 
 Todo...
 
-===Time
+### Time
 
 Todo...
 
-===Bytes
+### Bytes
 
 Todo...
 
-===String
+### String
 
 Todo...
 
-===Guid
+### Guid
 
 Todo...
 
-===List
+### List
 
 Todo...
 
-===Map
+### Map
 
 Todo...
 
-===Object
+### Object
 
 Todo...
 
-===Ref
+### Ref
 
 Todo...
 
-==RPC Procotol
+## RPC Procotol
   
 Todo...
 
-===Call
+### Call
 
 Todo...
 
-===Reply
+### Reply
 
 Todo...
 
-==Formal Definitions
+## Formal Definitions
 
 Todo...
 
-==API Implemention
+## API Implemention
 
 Todo...
 
-==Copyright and Licensing
+## Copyright and Licensing
 
 Todo...
