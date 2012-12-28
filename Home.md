@@ -9,7 +9,7 @@ It is a modern, lightweight, cross-language, cross-platform, object-oriented, hi
 
 It contains a semi-text serialization format, an RPC protocol and its implementation. The meaning of semi-text is all the data are represented as text, except the original binary data. The serialization format is very compact. It takes up very little space, and can be parsed very quickly in programming language. You can use this serialization format without hprose RPC protocol in other communications protocols, data storage, and more.
 
-If you want to know more about hprose serialization format and hprose RPC protocol, You can read [HPROSE Specification](https://github.com/andot/hprose/wiki/HPROSE-Specification).
+If you want to know more about hprose serialization format and hprose RPC protocol, You can read [Hprose Specification](https://github.com/andot/hprose/wiki/Hprose-Specification).
 
 HPROSE supports almost all popular programming languages​​, such as:
 
