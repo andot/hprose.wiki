@@ -23,4 +23,4 @@ HPROSE supports almost all popular programming languages​​, such as:
 
 If you want to know how to use them in your project, you can read [Hprose Tutorials](https://github.com/andot/hprose/wiki/Hprose-Tutorials).
 
-If you have more questions, read [Hprose FAQ](https://github.com/andot/hprose/wiki/Hprose-FAQ). If your question can't find in FAQ, you can ask it in [issues of github](https://github.com/andot/hprose/issues).
+If you have more questions, read [Hprose FAQ](https://github.com/andot/hprose/wiki/Hprose-FAQ) first. If you can't find it in FAQ, you can ask in [issues of github](https://github.com/andot/hprose/issues).
