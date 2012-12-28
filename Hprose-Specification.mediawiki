@@ -1,0 +1,199 @@
+==Design Goals==
+
+The hprose was created as a lightweight, self-describing, semi-text, compact, dynamic-typed, language-neutral, platform-neutral protocol. 
+
+The hprose protocol has the following design goals:
+
+* It must be self-describe, not require IDL or external schema definitions.
+* It must be human-readable except the original binary data, even if there is a little difficult.
+* It must be as compact as possible.
+* It must be as fast as possible.
+* It must be language-independent.
+* It must be platform-neutral.
+* It must support recursive types.
+* It must support Unicode strings.
+* It must support 8-bit binary data without escaping or using attachments.
+* It must support encryption, compression, signature, and transaction context envelopes.
+
+==Serialization Format==
+
+Hprose serialization has 7 value types:
+
+# Integer (32-bit signed int)
+# Long (unlimited long integer)
+# Double (float, double or decimal)
+# Boolean
+# UTF8-Char (16-bit unicode char, UTF8 format, 1-3 bytes)
+# Null
+# Empty (empty string, empty byte[])
+
+5 simple reference types:
+
+# Date
+# Time
+# Bytes
+# String
+# Guid
+
+and 3 recursive reference types:
+
+# List
+# Map
+# Object
+
+Each type is represented by one or more tags, or as a start. Each tag is one byte.
+
+===Integer===
+
+If the integer n satisfies 0 &le; n &le; 9, the serialization data is 0x30 + n.
+
+The other integer is represented like this:
+
+<pre>
+i<n>;
+</pre>
+
+<code><n></code> is the string representation of n.
+
+For example:
+
+<pre>
+0                        # int 0
+8                        # int 8
+i1234567;                # int 1234567
+i-128;                   # int -128
+</pre>
+
+===Long===
+
+The long integer n is represented like this:
+
+<pre>
+l<n>;
+</pre>
+
+<code><n></code> is the string representation of n.
+
+For example:
+
+<pre>
+l1234567890987654321;    # long 1234567890987654321
+l-987654321234567890;    # long -987654321234567890
+</pre>
+
+===Double===
+
+If the double n is NaN, the serialization data is:
+
+<pre>
+N
+</pre>
+
+If the double n is Positive Infinity, the serialization data is:
+
+<pre>
+I+
+</pre>
+
+If the double n is Negative Infinity, the serialization data is:
+
+<pre>
+I-
+</pre>
+
+The other double n is represented like this:
+
+<pre>
+d<n>;
+</pre>
+
+<code><n></code> is the string representation of n.
+
+For example:
+
+<pre>
+N                        # NaN
+I+                       # Infinity
+I-                       # -Infinity
+d3.1415926535898;        # double 3.1415926535898
+l-0.1;                   # double -0.1
+</pre>
+
+===Boolean===
+
+<pre>
+t                        # true
+f                        # false
+</pre>
+
+===UTF8 Char===
+
+Todo...
+
+===Null===
+
+Todo...
+
+===Empty===
+
+Todo...
+
+===Date===
+
+Todo...
+
+===Time===
+
+Todo...
+
+===Bytes===
+
+Todo...
+
+===String===
+
+Todo...
+
+===Guid===
+
+Todo...
+
+===List===
+
+Todo...
+
+===Map===
+
+Todo...
+
+===Object===
+
+Todo...
+
+===Ref===
+
+Todo...
+
+==RPC Procotol==
+
+Todo...
+
+===Call===
+
+Todo...
+
+===Reply===
+
+Todo...
+
+==Formal Definitions==
+
+Todo...
+
+==API Implemention==
+
+Todo...
+
+==Copyright and Licensing==
+
+Todo...
