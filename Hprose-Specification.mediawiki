@@ -11,7 +11,7 @@ The hprose protocol has the following design goals:
 * It must be language-independent.
 * It must be platform-neutral.
 * It must support recursive types.
-* It must support Unicode strings.
+* It must support unicode strings.
 * It must support 8-bit binary data without escaping or using attachments.
 * It must support encryption, compression, signature, and transaction context envelopes.
 
@@ -203,7 +203,25 @@ b10"!@#$%^&*()"               # byte[10] { '!', '@', '#', '$', '%', '^', '&', '*
 
 ==String==
 
-Todo...
+String type represents unicode character string or array encoded in UTF8.
+
+The max length of string is 2147483647. The length of the string is the number of 16-bit unicode characters, not the number of the bytes.
+
+The string <code>str</code> (assuming its length is <code>len</code>) is represented like this:
+
+<pre>
+s<len>"<str>"
+</pre>
+
+The tag <code>s</code> represents the beginning of string. If <code><len></code> is 0, <code><len></code> can be omitted. <code><str></code> is the utf8 encode string. The tag <code>"</code> is used to represent the beginning and the end of the string.
+
+For example:
+
+<pre>
+s""                           # empty string
+s12"Hello world!"             # string 'Hello world!'
+s2"你好"                      # string '你好'
+</pre>
 
 ==Guid==
 
