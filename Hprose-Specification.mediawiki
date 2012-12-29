@@ -205,7 +205,7 @@ b10"!@#$%^&*()"               # byte[10] { '!', '@', '#', '$', '%', '^', '&', '*
 
 String type represents unicode character string or array encoded in UTF8.
 
-The max length of string is 2147483647. The length of the string is the number of 16-bit unicode characters, not the number of the bytes.
+The max length of string is 2147483647. The length is the number of neither bytes nor unicode codepoints. It is the number of 16-bit unicode characters.
 
 The string <code>str</code> (assuming its length is <code>len</code>) is represented like this:
 
