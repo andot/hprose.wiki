@@ -161,9 +161,24 @@ e                        # empty
 
 ==DateTime==
 
-DateTime is a reference type in hprose, although in some programming languages ​​may be a value type. We will discuss the difference between reference types and value types in [[Hprose Specification#wiki-Ref|Ref section]].
+DateTime is a reference type in hprose, although in some programming languages ​​may be a value type. This will not bring any problems. We will discuss the difference between reference types and value types in [[Hprose Specification#wiki-Ref|Ref section]].
 
+DateTime type can represent local and utc time. The local time end with the tag <code>;</code>, and the utc time end with the tag <code>Z</code>.
 
+DateTime data can contain the years, months, days, hours, minutes, seconds, milliseconds, microseconds and nanoseconds, but not all have to be required. It could only contain year, month, day to represent date or only contain hours, minutes, seconds to represent time.
+
+The tag <code>D</code> represents the begin of the date, The tag <code>T</code> represents the begin of the time.
+
+For example:
+
+<pre>
+D20121229;                    # local date 2012-12-29
+D20121225Z                    # utc date 2012-12-25
+T032159;                      # local time 03:21:59
+T182343.654Z                  # utc time 18:23:43.654
+D20121221T151435Z             # utc datetime 2012-12-21 15:14:35
+D20501228T134359.324543123;   # local datetime 2050-12-28 13:43:59.324543123
+</pre>
 
 ==Bytes==
 
