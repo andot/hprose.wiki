@@ -52,7 +52,7 @@ The other integer is represented like this:
 i<n>;
 </pre>
 
-The tag <code>i</code> represents the begin of the integer, and the tag <code>;</code> represents the end of the integer.
+The tag <code>i</code> represents the beginning of the integer, and the tag <code>;</code> represents the end of the integer.
 
 <code><n></code> is the string representation of n.
 
@@ -73,7 +73,7 @@ The long integer <code>n</code> is represented like this:
 l<n>;
 </pre>
 
-The tag <code>l</code> represents the begin of the long integer, and the tag <code>;</code> represents the end of the long integer.
+The tag <code>l</code> represents the beginning of the long integer, and the tag <code>;</code> represents the end of the long integer.
 
 <code><n></code> is the string representation of n.
 
@@ -100,7 +100,7 @@ The other double <code>n</code> is represented like this:
 d<n>;
 </pre>
 
-The tag <code>d</code> represents the begin of the double. and the tag <code>;</code> represents the end of the double.
+The tag <code>d</code> represents the beginning of the double. and the tag <code>;</code> represents the end of the double.
 
 <code><n></code> is the string representation of n.
 
@@ -133,7 +133,7 @@ The char c is represented like this:
 u<c>
 </pre>
 
-The tag <code>u</code> represents the begin of the UTF8 char. There is no end tag, because UTF8 char is self-describe.
+The tag <code>u</code> represents the beginning of the UTF8 char. There is no end tag, because UTF8 char is self-describe.
 
 <code><c></code> is the utf8 encode char. For example:
 
@@ -167,7 +167,7 @@ DateTime type can represent local and utc time. The local time end with the tag 
 
 DateTime data can contain the years, months, days, hours, minutes, seconds, milliseconds, microseconds and nanoseconds, but not all have to be required. It could only contain year, month, day to represent date or only contain hours, minutes, seconds to represent time.
 
-The tag <code>D</code> represents the begin of the date, The tag <code>T</code> represents the begin of the time.
+The tag <code>D</code> represents the beginning of the date, The tag <code>T</code> represents the beginning of the time.
 
 For example:
 
@@ -182,7 +182,24 @@ D20501228T134359.324543123;   # local datetime 2050-12-28 13:43:59.324543123
 
 ==Bytes==
 
-Todo...
+Bytes type represents binary data. It corresponds to byte[] or stream object in the programming language.
+
+The max length of bytes is 2147483647.
+
+The binary data <code>bytes</code> (assuming its length is <code>len</code>) is represented like this:
+
+<pre>
+b<len>"<bytes>"
+</pre>
+
+The tag <code>b</code> represents the beginning of binary data. If <code><len></code> is 0, <code><len></code> can be omitted. <code><bytes></code> is the raw binary data. The tag <code>"</code> is used to represent the beginning and the end of the binary data.
+
+For example:
+
+<pre>
+b""                           # empty binary data
+b10"!@#$%^&*()"               # byte[10] { '!', '@', '#', '$', '%', '^', '&', '*', '(', ')' }
+</pre>
 
 ==String==
 
