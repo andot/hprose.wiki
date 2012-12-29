@@ -19,26 +19,26 @@ The hprose protocol has the following design goals:
 
 Hprose serialization has 7 value types:
 
-# Integer (32-bit signed int)
-# Long (unlimited long integer)
-# Double (float, double or decimal)
-# Boolean
-# UTF8 char (16-bit unicode char, UTF8 format, 1-3 bytes)
-# Null
-# Empty (empty string, empty binary data)
+# [[Hprose Specification#wiki-Integer|Integer]] (32-bit signed int)
+# [[Hprose Specification#wiki-Long|Long]] (unlimited long integer)
+# [[Hprose Specification#wiki-Double|Double]] (float, double or decimal)
+# [[Hprose Specification#wiki-Boolean|Boolean]]
+# [[Hprose Specification#wiki-UTF8_char|UTF8 char]] (16-bit unicode char, UTF8 format, 1-3 bytes)
+# [[Hprose Specification#wiki-Null|Null]]
+# [[Hprose Specification#wiki-Empty|Empty]] (empty string, empty binary data)
 
 4 simple reference types:
 
-# DateTime
-# Bytes
-# String
-# Guid
+# [[Hprose Specification#wiki-DateTime|DateTime]]
+# [[Hprose Specification#wiki-Bytes|Bytes]]
+# [[Hprose Specification#wiki-String|String]]
+# [[Hprose Specification#wiki-Guid|Guid]]
 
 and 3 recursive reference types:
 
-# List
-# Map
-# Object
+# [[Hprose Specification#wiki-List|List]]
+# [[Hprose Specification#wiki-Map|Map]]
+# [[Hprose Specification#wiki-Object|Object]]
 
 Each type is represented by one or more tags, or as a start. Each tag is a octet.
 
@@ -126,7 +126,7 @@ f                        # false
 
 ==UTF8 char==
 
-Most languages have a unicode char type, such as Java, C#. UTF8 char is used to store this type data. So it can't stores all the unicode codepoint. If an unicode codepoint need 2 char to store, it will be serialized to a String.
+Most languages have a unicode char type, such as Java, C#. UTF8 char is used to store this type data. So it can't stores all the unicode codepoint. If an unicode codepoint need 2 char to store, it will be serialized to a [[Hprose Specification#wiki-String|String]].
 
 The char c is represented like this:
 <pre>
@@ -161,7 +161,9 @@ e                        # empty
 
 ==DateTime==
 
-Todo...
+DateTime is a reference type in hprose, although in some programming languages ​​may be a value type. We will discuss the difference between reference types and value types in [[Hprose Specification#wiki-Ref|Ref section]].
+
+
 
 ==Bytes==
 
