@@ -32,7 +32,7 @@ Hprose serialization has 7 value types:
 # [[Hprose Specification#wiki-DateTime|DateTime]]
 # [[Hprose Specification#wiki-Bytes|Bytes]]
 # [[Hprose Specification#wiki-String|String]]
-# [[Hprose Specification#wiki-Guid|Guid]]
+# [[Hprose Specification#wiki-GUID|GUID]]
 
 and 3 recursive reference types:
 
@@ -223,9 +223,23 @@ s12"Hello world!"             # string 'Hello world!'
 s2"你好"                      # string '你好'
 </pre>
 
-==Guid==
+==GUID==
 
-Todo...
+GUID is short for Globally Unique Identifier. It corresponds to GUID or UUID in the programming language.
+
+GUID is a 128-bit value. it is represented like this:
+
+<pre>
+g{<GUID>}
+</pre>
+
+The tag <code>g</code> represents the beginning of GUID. The tags <code>{</code><code>}</code> are used to represent the beginning and the end of the GUID. <code><GUID></code> is a string formatted as 32 hexadecimal digits with groups separated by hyphens, such as AFA7F4B1-A64D-46FA-886F-ED7FBCE569B6.
+
+For example:
+
+<pre>
+g{AFA7F4B1-A64D-46FA-886F-ED7FBCE569B6}              # GUID 'AFA7F4B1-A64D-46FA-886F-ED7FBCE569B6'
+</pre>
 
 ==List==
 
