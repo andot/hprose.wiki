@@ -40,7 +40,9 @@ and 3 recursive reference types:
 # [[Hprose Specification#wiki-Map|Map]]
 # [[Hprose Specification#wiki-Object|Object]]
 
-Each type is represented by one or more tags, or as a start. Each tag is a octet.
+Each type is represented by one or more tags mixed data. Each tag is a octet. 
+
+The tags are case-sensitive. The serialization data are blank-sensitive.
 
 ==Integer==
 
@@ -245,7 +247,7 @@ g{AFA7F4B1-A64D-46FA-886F-ED7FBCE569B6}              # GUID 'AFA7F4B1-A64D-46FA-
 
 List is a recursive reference type. It corresponds to array, list, set or collection in the programming language.
 
-It can contain 0 or more elements. the element type can be any valid type in hprose.
+It can contain 0 or more elements. the element can be any valid type in hprose.
 
 The list with n elements is represented like this:
 
@@ -266,7 +268,27 @@ a3{a3{123}a3{456}a3{789}}                                 # int[][] { {1, 2, 3},
 
 ==Map==
 
-Todo...
+Map is another recursive reference type. It corresponds to map, hashtable, dictionary or dynamic object in the programming language.
+
+It can contain 0 or more key-value pairs. The key and the value can be any valid type in hprose.
+
+The map with n key-value pairs is represented like this:
+
+<pre>
+m<n>{<key_1><value_1><key_2><value_2>...<key_n><value_n>}
+</pre>
+
+The tag <code>m</code> represents the beginning of map. If <code><n></code> is 0, <code><n></code> can be omitted. The tags <code>{</code><code>}</code> are used to represent the beginning and the end of the map. <code><key_i></code> is serialized data for every key, <code><value_i></code> is serialized data for every value. There is no delimiter between key, value and key-value pairs, because the serialized data is self-describe.
+
+For example:
+
+<pre>
+m{}                                                       # 0 key-value pairs map
+m2{s4"name"s5"Tommy"s3"age"i24;}                          # {
+                                                          #     "name": "Tommy",
+                                                          #     "age" : 24
+                                                          # }
+</pre>
 
 ==Object==
 
