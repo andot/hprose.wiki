@@ -249,6 +249,8 @@ List is a recursive reference type. It corresponds to array, list, set or collec
 
 It can contain 0 or more elements. the element can be any valid type in hprose.
 
+The max count of list elements is 2147483647.
+
 The list with n elements is represented like this:
 
 <pre>
@@ -271,6 +273,8 @@ a3{a3{123}a3{456}a3{789}}                                 # int[][] { {1, 2, 3},
 Map is another recursive reference type. It corresponds to map, hashtable, dictionary or dynamic object in the programming language.
 
 It can contain 0 or more key-value pairs. The key and the value can be any valid type in hprose.
+
+The max count of map key-value pairs is 2147483647.
 
 The map with n key-value pairs is represented like this:
 
