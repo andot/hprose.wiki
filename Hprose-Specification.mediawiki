@@ -296,11 +296,118 @@ m2{s4"name"s5"Tommy"s3"age"i24;}                          # {
 
 ==Object==
 
-Todo...
+Object is similar to the map, but the key of the object must be a string, and the object has a fixed structure. Here, this fixed structure is called class. The class corresponds to struct, class or object prototype in the programming language.
+
+The object serialization is more complex than the map. It is separated into two parts:
+
+# Class serialization
+# Object instance serialization
+
+Class serialization includes the type name, the count of fields/properties, and the field/property names. The class is only serialized once. Following objects only need to serialize their values.
+
+Every class has an integer reference, which is referenced by object instances serialization.
+
+The class integer reference starts from 0. It means that, if there are some different objects belong to some different classes, when serializing the classes, the first serialized class is 0, the second serialized class is 1, and so on.
+
+The form of class serialization is as follows:
+
+<pre>
+c<type_name_length>"<type_name_string>"<field_count>{<field_1_name><field_2_name>...<field_n_name>}
+</pre>
+
+The form of object serialization is as follows:
+
+<pre>
+o<class_integer_reference>{<field_1_value><field_2_value>...<field_n_value>}
+</pre>
+
+For example:
+
+<pre>
+class Person {
+    String name;
+    int age;
+}
+
+Person[] users = new Person[2];
+
+users[0] = new Person("Tommy", 24);
+users[1] = new Person("Jerry", 19);
+</pre>
+
+The serialization data for users is:
+
+<pre>
+a2{c6"Person"2{s4"name"s3"age"}o0{s5"Tommy"i24;}o0{s5"Jerry"i19;}}
+</pre>
 
 ==Ref==
 
-Todo...
+We know that JSON is a lightweight data format. But JSON can't the following data:
+
+<pre>
+var list = [];
+list[0] = list;
+</pre>
+
+Because JSON does not support ref. But hprose can serialize it like this:
+
+<pre>
+a1{r0;}
+</pre>
+
+Every reference type data has an integer reference, it is independent of class integer references.
+
+The integer reference of reference data starts from 0. When the same data serialized again, it will serialized as a ref. 
+
+But note that the ref itself does not have the integer reference.
+
+The ref data is represented like this:
+
+<pre>
+r<integer_reference>;
+</pre>
+
+The tag <code>r</code> represents the beginning of the ref. and the tag <code>;</code> represents the end of the ref.
+
+For example:
+
+<pre>
+var list = [
+    {
+        "name": "Tommy",
+        "age" : 24 
+    },
+    {
+        "name": "Jerry",
+        "age" : 18 
+    }
+];
+</pre>
+
+The serialization data for list is:
+
+<pre>
+a2{m2{s4"name"s5"Tommy"s3"age"i24;}m2{r2;s5"Jerry"r4;i18;}}
+</pre>
+
+Another example:
+
+<pre>
+var a = [];
+var b = [];
+a[0] = a;
+a[1] = b;
+b[0] = a;
+b[1] = b;
+var c = [a,b];
+</pre>
+
+The serialization data for c is:
+
+<pre>
+a2{a2{r1;a2{r1;r2;}}r2;}
+</pre>
 
 =RPC Procotol=
 
