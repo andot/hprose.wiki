@@ -165,7 +165,7 @@ DateTime is a reference type in hprose, although in some programming languages â
 
 DateTime type can represent local and utc time. The local time end with the tag <code>;</code>, and the utc time end with the tag <code>Z</code>.
 
-DateTime data can contain the years, months, days, hours, minutes, seconds, milliseconds, microseconds and nanoseconds, but not all have to be required. It could only contain year, month, day to represent date or only contain hours, minutes, seconds to represent time.
+DateTime data can contain the year, month, day, hour, minute, second, millisecond, microsecond and nanosecond, but not all have to be required. It could only contain year, month, day to represent date or only contain hour, minute, second to represent time.
 
 The tag <code>D</code> represents the beginning of the date, The tag <code>T</code> represents the beginning of the time.
 
@@ -243,7 +243,26 @@ g{AFA7F4B1-A64D-46FA-886F-ED7FBCE569B6}              # GUID 'AFA7F4B1-A64D-46FA-
 
 ==List==
 
-Todo...
+List is a recursive reference type. It corresponds to array, list, set or collection in the programming language.
+
+It can contain 0 or more elements. the element type can be any valid type in hprose.
+
+The list with n elements is represented like this:
+
+<pre>
+a<n>{<element_1><element_2><element_3>...<element_n>}
+</pre>
+
+The tag <code>a</code> represents the beginning of list. If <code><n></code> is 0, <code><n></code> can be omitted. The tags <code>{</code><code>}</code> are used to represent the beginning and the end of the list. <code><element_i></code> is serialized data for every element. There is no delimiter between elements, because the serialized data is self-describe.
+
+For example:
+
+<pre>
+a{}                                                       # 0 element array
+a10{0123456789}                                           # int[10] {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}
+a7{s3"Mon"s3"Tue"s3"Wed"s3"Thu"s3"Fri"s3"Sat"s3"Sun"}     # string[7] {'Mon, 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'}
+a3{a3{123}a3{456}a3{789}}                                 # int[][] { {1, 2, 3}, {4, 5, 6}, {7, 8, 9} }
+</pre>
 
 ==Map==
 
