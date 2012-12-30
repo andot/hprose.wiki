@@ -343,7 +343,7 @@ a2{c6"Person"2{s4"name"s3"age"}o0{s5"Tommy"i24;}o0{s5"Jerry"i19;}}
 
 ==Ref==
 
-We know that JSON is a lightweight data format. But JSON can't the following data:
+We know that JSON is a lightweight data format. But JSON can't represent the following data:
 
 <pre>
 var list = [];
