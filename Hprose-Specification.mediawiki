@@ -358,7 +358,7 @@ a1{r0;}
 
 Every reference type data has an integer reference, it is independent of class integer references.
 
-The integer reference of reference data starts from 0. When the same data serialized again, it will serialized as a ref. 
+The integer reference of reference data starts from 0. When the same data is serialized again, it will be serialized as a ref. 
 
 But note that the ref itself does not have the integer reference.
 
