@@ -1,4 +1,4 @@
-**HPROSE** is an acronym, The full name is *High Performance Remote Object Service Engine*.
+**HPROSE** is short for *High Performance Remote Object Service Engine*.
 
 It is a modern, lightweight, cross-language, cross-platform, object-oriented, high performance, remote dynamic communication middleware. It is not only easy to use, but powerful. You just need a little time to learn, then you can use it to easily construct cross language cross platform distributed application system.
 
