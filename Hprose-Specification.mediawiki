@@ -246,6 +246,8 @@ For example:
 g{AFA7F4B1-A64D-46FA-886F-ED7FBCE569B6}              # GUID 'AFA7F4B1-A64D-46FA-886F-ED7FBCE569B6'
 </pre>
 
+GUID string is case-insensitive.
+
 ==List==
 
 List is a recursive reference type. It corresponds to array, list, set or collection in the programming language.
