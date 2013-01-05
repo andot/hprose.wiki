@@ -458,7 +458,7 @@ Hprose client can ignore its implementation, but the server-side must implement 
 
 ==Call==
 
-RPC call launched by the client-side, for example:
+RPC call launches by the client-side, for example:
 
 <pre>
 Cs5"hello"a1{s5"world"}z            # result = client.hello("world");
@@ -486,6 +486,11 @@ Cs4"sort"a1{a10{2465318790}}tz     # void Sort(ref int[] a);  // defined in serv
 
 The function/method name published by hprose is case-insensitive. such as the above example, the function/method name defined in server-side is "Sort", but in client-side, it can use 'sort', 'Sort' or 'SORT' to invoke it, it's no problem.
 
+After tag 'C', tag 's' represents name string, tag 'a' represents argument list, tag 't' represents passing arguments by reference. DO NOT use tag 'f' represents passing arguments by value, because this is the default behavior. tag 'z' represents 
+the end of call.
+
+The function/method name and argument list are independent object serialization. So they have the independent integer reference.
+
 Hprose supports multicall, for example:
 
 <pre>
@@ -495,9 +500,61 @@ Cs5"hello"a1{s5"world"}s3"sum"a3{012}z            # client.beginBatch();
                                                   # results = client.endBatch();
 </pre>
 
+Multicall is an optional feature of hprose client, the client does not have to implement it.
+
 ==Reply==
 
-Todo...
+RPC reply returns from the server-side, for example:
+
+<pre>
+string hello(string str) {
+    return "Hello " + str + "!";
+}
+
+int sum(int a, int b, int c) {
+    return a + b + c;
+}
+<pre>
+
+<pre>
+Cs5"hello"a1{s5"world"}z            # client call
+
+Rs12"Hello world!"z                 # server reply
+
+Cs3"sum"a3{012}z                    # client call
+
+R3z                                 # server reply
+</pre>
+
+The return value can be any type supported by hprose.
+
+If published function/method has no return value, the return value is Null.
+
+If the arguments passed by reference, the returned argument list after return value, for example:
+
+<pre>
+void Sort(ref int[] a) {
+    Array.Sort(a);
+}
+<pre>
+
+<pre>
+Cs4"sort"a1{a10{2465318790}}tz      # client call
+
+Rna1{a10{0123456789}}z              # server reply
+</pre>
+
+In the above example, the argument of server-side function do not need to be defined as ref argument. In fact, the Array.Sort can be published directly. However, this is about the protocol implementation, we do not do more discussion here.
+
+For multicall reply, here is the example:
+
+<pre>
+Cs5"hello"a1{s5"world"}s3"sum"a3{012}z            # client multicall
+
+Rs12"Hello world!"3z                              # server reply
+</pre>
+
+The function/method result and argument list are independent object serialization. So they have the independent integer reference.
 
 =Formal Definitions=
 
