@@ -596,6 +596,17 @@ Todo...
 
 Todo...
 
+
+=Authors Information=
+
+ 	Ma Bingyao <mabingyao@gmail.com>
+
 =Copyright and Licensing=
 
-Todo...
+© Copyright 2008-2013 Hprose.com. All Rights Reserved.
+
+Any party may implement this protocol for any purpose under the terms of the MIT License, provided that the implementation conforms to this specification. 
+
+This document and translations of it may be copied and furnished to others, and derivative works that comment on or otherwise explain it or assist in its implementation may be prepared, copied, published and distributed, in whole or in part, without restriction of any kind, provided that the above copyright notice and these paragraphs are included on all such copies and derivative works.
+
+THIS DOCUMENT AND THE INFORMATION CONTAINED HEREIN IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE INFORMATION HEREIN WILL NOT INFRINGE ANY RIGHTS OR ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
