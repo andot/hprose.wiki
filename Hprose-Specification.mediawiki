@@ -566,7 +566,7 @@ If there is a error occurs during the execution of the remote function/method, h
 E<error_message>z
 </pre>
 
-<error_message> is the serialized error message string, for example:
+<code><error_message></code> is the serialized error message string, for example:
 
 <pre>
 void errorExample() {
