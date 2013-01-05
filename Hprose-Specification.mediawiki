@@ -115,7 +115,10 @@ I-                       # -Infinity
 d3.1415926535898;        # double 3.1415926535898
 d-0.1;                   # double -0.1
 d-1.45E23;               # double -1.45E23
+d3.76e-54;               # double 3.76e-54
 </pre>
+
+The exponential symbol <code>e</code> is case-insensitive.
 
 ==Boolean==
 
