@@ -514,7 +514,7 @@ string hello(string str) {
 int sum(int a, int b, int c) {
     return a + b + c;
 }
-<pre>
+</pre>
 
 <pre>
 Cs5"hello"a1{s5"world"}z            # client call
@@ -536,7 +536,7 @@ If the arguments passed by reference, the returned argument list after return va
 void Sort(ref int[] a) {
     Array.Sort(a);
 }
-<pre>
+</pre>
 
 <pre>
 Cs4"sort"a1{a10{2465318790}}tz      # client call
