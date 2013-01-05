@@ -309,13 +309,13 @@ Every class has an integer reference, which is referenced by object instances se
 
 The class integer reference starts from 0. It means that, if there are some different objects belong to some different classes, when serializing the classes, the first serialized class is 0, the second serialized class is 1, and so on.
 
-The form of class serialization is as follows:
+The form of class serialization is below:
 
 <pre>
 c<type_name_length>"<type_name_string>"<field_count>{<field_1_name><field_2_name>...<field_n_name>}
 </pre>
 
-The form of object serialization is as follows:
+The form of object serialization is below:
 
 <pre>
 o<class_integer_reference>{<field_1_value><field_2_value>...<field_n_value>}
@@ -456,7 +456,7 @@ Fa3{s1"*"s5"hello"s3"MD5"}z
 
 Hprose client can ignore its implementation, but the server-side must implement it.
 
-==Call==
+==RPC Call==
 
 RPC call launches by the client-side, for example:
 
@@ -502,7 +502,7 @@ Cs5"hello"a1{s5"world"}Cs3"sum"a3{012}z            # client.beginBatch();
 
 Multicall is an optional feature of hprose client, the client does not have to implement it.
 
-==Reply==
+==RPC Reply==
 
 RPC reply returns from the server-side, for example:
 
@@ -530,7 +530,7 @@ The return value can be any type supported by hprose.
 
 If published function/method has no return value, the return value is Null.
 
-If the arguments passed by reference, the returned argument list after return value, for example:
+After return value is the returned argument list if the arguments passed by reference, for example:
 
 <pre>
 void Sort(ref int[] a) {
@@ -558,7 +558,35 @@ Cs5"hello"a1{s5"world"}Cs3"sum"a3{012}z            # client multicall
 Rs12"Hello world!"R3z                              # server reply
 </pre>
 
+==RPC Error==
 
+If there is a error occurs during the execution of the remote function/method, hprose server should return the error message in the form below:
+
+<pre>
+E<error_message>z
+</pre>
+
+<error_message> is the serialized error message string, for example:
+
+<pre>
+void errorExample() {
+    throw new Exception("This is a error example.");
+}
+</pre>
+
+<pre>
+Cs12"errorExample"z               # client call
+
+E24"This is a error example."z    # server reply
+</pre>
+
+If a error occurs during a multicall, the multicall should be interrupted. for example:
+
+<pre>
+Cs5"hello"a1{s5"world"}Cs12"errorExample"Cs3"sum"a3{012}z            # client multicall
+
+Rs12"Hello world!"E24"This is a error example."z                     # server reply
+</pre>
 
 =Formal Definitions=
 
