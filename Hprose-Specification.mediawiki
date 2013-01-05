@@ -409,13 +409,73 @@ The serialization data for c is:
 a2{a2{r1;a2{r1;r2;}}r2;}
 </pre>
 
-=RPC Procotol=
+=RPC Protocol=
 
-Todo...
+Hprose RPC protocol supports multi-call, passing arguments by reference and synchronous and asynchronous communication.
+
+Hprose RPC communication can use any underlying network protocol for transport such as HTTP or TCP.
+
+Hprose RPC protocol is very simple. It consists of a few paragraphs data. Each piece of data contains at least 1 octet tag. The following are hprose RPC protocol tags:
+
+* 0x46('F'): Function List
+* 0x43('C'): RPC Call
+* 0x52('R'): RPC Result
+* 0x41('A'): RPC Arguments
+* 0x45('E'): RPC Error
+* 0x7A('z'): End
+
+==Function List==
+
+The RPC server can publish one or more functions/methods. Each function/method has a name. The name is expressed as a string. The function list is a list of the function/method names.
+
+If the client-side only send the End tag 'z' without other data to the server. The server-side should return the function list.
+
+Hprose RPC protocol is dynamic and weakly typed. It supports dynamic type arguments, variable-length arguments function/method. So the function list only a function/method name list, it has no argument information.
+
+For example, if the server side published two functions, one is 'hello', the other is 'MD5', The function list should return the form below:
+
+<pre>
+Fa2{s5"hello"s3"MD5"}z
+</pre>
+
+Hprose RPC server supports publishing missing functions/methods. It means that if a function/method the client-side invoked is not existed in the server-side, it can be processed by a unified handler. If the server-side set up such a unified handler. The function list should have a '*' item to represent it. 
+
+For example:
+
+<pre>
+Fa1{s1"*"}z
+</pre>
+
+The named functions/methods and the missing functions/methods unified handler can be published together.
+
+For example:
+
+<pre>
+Fa3{s1"*"s5"hello"s3"MD5"}z
+</pre>
+
+Hprose client can ignore its implementation, but the server-side must implement it.
 
 ==Call==
 
-Todo...
+RPC call launched by the client-side. For example:
+
+<pre>
+Cs5"hello"a1{s5"world"}z            # hello("world");
+</pre>
+
+You can pass zero or more arguments, For example:
+
+<pre>
+Cs3"sum"a3{012}z                    # sum(0, 1, 2);
+</pre>
+
+If there is no argument, the argument list can be ignored. For example:
+
+<pre>
+Cs9"deleteAll"z                    # deleteAll();
+</pre>
+
 
 ==Reply==
 
