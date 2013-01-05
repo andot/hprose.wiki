@@ -494,10 +494,10 @@ The function/method name and argument list are independent object serialization.
 Hprose supports multicall, for example:
 
 <pre>
-Cs5"hello"a1{s5"world"}s3"sum"a3{012}z            # client.beginBatch();
-                                                  # client.hello("world");
-                                                  # client.sum(0, 1, 2);
-                                                  # results = client.endBatch();
+Cs5"hello"a1{s5"world"}Cs3"sum"a3{012}z            # client.beginBatch();
+                                                   # client.hello("world");
+                                                   # client.sum(0, 1, 2);
+                                                   # results = client.endBatch();
 </pre>
 
 Multicall is an optional feature of hprose client, the client does not have to implement it.
@@ -541,20 +541,24 @@ void Sort(ref int[] a) {
 <pre>
 Cs4"sort"a1{a10{2465318790}}tz      # client call
 
-Rna1{a10{0123456789}}z              # server reply
+RnAa1{a10{0123456789}}z             # server reply
 </pre>
+
+After tag 'R' is the serialized result, After tag 'A' is the serialized argument list. At the reply end is the tag 'z'.
+
+The function/method result and argument list are independent object serialization. So they have the independent integer reference.
 
 In the above example, the argument of server-side function do not need to be defined as ref argument. In fact, the Array.Sort can be published directly. However, this is about the protocol implementation, we do not do more discussion here.
 
 For multicall reply, here is the example:
 
 <pre>
-Cs5"hello"a1{s5"world"}s3"sum"a3{012}z            # client multicall
+Cs5"hello"a1{s5"world"}Cs3"sum"a3{012}z            # client multicall
 
-Rs12"Hello world!"3z                              # server reply
+Rs12"Hello world!"R3z                              # server reply
 </pre>
 
-The function/method result and argument list are independent object serialization. So they have the independent integer reference.
+
 
 =Formal Definitions=
 
