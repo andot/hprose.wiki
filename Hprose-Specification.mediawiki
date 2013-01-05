@@ -411,7 +411,7 @@ a2{a2{r1;a2{r1;r2;}}r2;}
 
 =RPC Protocol=
 
-Hprose RPC protocol supports multi-call, passing arguments by reference and synchronous and asynchronous communication.
+Hprose RPC protocol supports multicall, passing arguments by reference and synchronous and asynchronous communication.
 
 Hprose RPC communication can use any underlying network protocol for transport such as HTTP or TCP.
 
@@ -458,24 +458,42 @@ Hprose client can ignore its implementation, but the server-side must implement 
 
 ==Call==
 
-RPC call launched by the client-side. For example:
+RPC call launched by the client-side, for example:
 
 <pre>
-Cs5"hello"a1{s5"world"}z            # hello("world");
+Cs5"hello"a1{s5"world"}z            # result = client.hello("world");
 </pre>
 
-You can pass zero or more arguments, For example:
+You can pass zero or more arguments, for example:
 
 <pre>
-Cs3"sum"a3{012}z                    # sum(0, 1, 2);
+Cs3"sum"a3{012}z                    # result = client.sum(0, 1, 2);
 </pre>
 
-If there is no argument, the argument list can be ignored. For example:
+If there is no argument, the argument list can be ignored, for example:
 
 <pre>
-Cs9"deleteAll"z                    # deleteAll();
+Cs9"deleteAll"z                    # client.deleteAll();
 </pre>
 
+you can pass arguments by reference, for example:
+
+<pre>
+Cs4"sort"a1{a10{2465318790}}tz     # void Sort(ref int[] a);  // defined in server
+                                   # int[] a = new int[] {2, 4, 6, 5, 3, 1, 8, 7, 9, 0};
+                                   # client.sort(ref a);
+</pre>
+
+The function/method name published by hprose is case-insensitive. such as the above example, the function/method name defined in server-side is "Sort", but in client-side, it can use 'sort', 'Sort' or 'SORT' to invoke it, it's no problem.
+
+Hprose supports multicall, for example:
+
+<pre>
+Cs5"hello"a1{s5"world"}s3"sum"a3{012}z            # client.beginBatch();
+                                                  # client.hello("world");
+                                                  # client.sum(0, 1, 2);
+                                                  # results = client.endBatch();
+</pre>
 
 ==Reply==
 
