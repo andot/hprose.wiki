@@ -736,11 +736,6 @@ rpc-reply = rpc-error end / 1*(rpc-result [rpc-arguments]) [rpc-error] end
 
 </pre>
 
-=API Implemention=
-
-Todo...
-
-
 =Authors Information=
 
  	Ma Bingyao <mabingyao@gmail.com>
