@@ -6,20 +6,21 @@ It contains a semi-text serialization format, an RPC protocol and its implementa
 
 HPROSE supports almost all popular programming languages​​, such as:
 
-* C++
-* .NET(C#, Visual Basic...)
-* Java
-* Delphi/Free Pascal
-* Objective-C
+* AAuto Quicker
 * ActionScript
+* ASP
+* C++
+* Delphi/Free Pascal
+* dotNET(C#, Visual Basic...)
+* Golang
+* Java
 * JavaScript
 * Node.js
+* Objective-C
+* Perl
+* PHP
 * Python
 * Ruby
-* PHP
-* ASP
-* Perl
-* AAuto Quicker
 
 If you want to know how to use them in your project, please read [Hprose Tutorials](https://github.com/andot/hprose/wiki/Hprose-Tutorials).
 
