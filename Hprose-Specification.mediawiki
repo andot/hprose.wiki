@@ -19,8 +19,8 @@ The hprose protocol has the following design goals:
 
 Hprose serialization has 7 value types:
 
-# [[Integer]] (32-bit signed int)
-# [[Long]] (unlimited long integer)
+# [[#Integer]] (32-bit signed int)
+# [[#Long]] (unlimited long integer)
 # [[#Double|Double]] (float, double or decimal)
 # [[#Boolean|Boolean]]
 # [[#UTF8_char|UTF8 char]] (16-bit unicode char, UTF8 format, 1-3 bytes)
